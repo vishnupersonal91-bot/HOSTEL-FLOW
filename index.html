@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HostelFlow | Public Preview</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#">HOSTELFLOW</a><nav><a href="#apply">Student</a><a href="#warden">Warden</a><a href="#gate">Security</a></nav></header>
+<main>
+  <section class="hero"><p class="eyebrow">SMART HOSTEL MOVEMENT</p><h1>Leave management,<br>made simple.</h1><p>One place to request leave, review approvals and record gate movements.</p></section>
+  <p class="preview-notice">Public visual preview only. Backend actions are disabled. Do not enter real student information.</p>
+  <div id="message" class="message" hidden></div>
+  <section id="apply" class="panel"><div class="section-head"><div><p class="eyebrow">STUDENT PORTAL</p><h2>Apply for leave</h2></div><span class="tag">01 / REQUEST</span></div>
+    <form id="leaveForm">
+      <div class="form-grid">
+        <label>Student name<input name="studentName" required maxlength="120" placeholder="Your full name"></label>
+        <label>Register number<input name="registerNumber" required maxlength="40" placeholder="e.g. 23CS001"></label>
+        <label>Room number<input name="roomNumber" required maxlength="30" placeholder="e.g. B-204"></label>
+        <label>Destination<input name="destination" required maxlength="200" placeholder="Where are you going?"></label>
+        <label>Departure date and time<input type="datetime-local" name="departureAt" required></label>
+        <label>Expected return date and time<input type="datetime-local" name="expectedReturnAt" required></label>
+      </div>
+      <label>Reason for leave<textarea name="reason" required maxlength="1500" placeholder="Enter your reason"></textarea></label>
+      <button type="submit">Submit leave request</button>
+    </form>
+  </section>
+  <section id="warden" class="panel"><div class="section-head"><div><p class="eyebrow">WARDEN PORTAL</p><h2>Leave requests</h2></div><button id="refreshButton" class="button-secondary" type="button">Refresh</button></div>
+    <div class="table-scroll"><table><thead><tr><th>Student</th><th>Register no.</th><th>Destination</th><th>Schedule</th><th>Status</th><th>Action / Pass</th></tr></thead><tbody id="leaveRows"></tbody></table></div>
+  </section>
+  <section id="gate" class="panel"><div class="section-head"><div><p class="eyebrow">SECURITY PORTAL</p><h2>Gate movement</h2></div><span class="tag">03 / ENTRY-EXIT</span></div>
+    <form id="gateForm" class="gate-grid"><label>Approved pass token<input name="token" required placeholder="Paste pass token"></label><label>Movement<select name="event"><option value="EXIT">Student exit</option><option value="ENTRY">Student entry</option></select></label><button type="submit">Record movement</button></form>
+    <h3 class="subheading">Recent gate activity</h3><div id="gateLogs" class="activity-list"></div>
+  </section>
+</main>
+<footer>HOSTELFLOW <span>Static public preview</span></footer>
+<script src="js/app.js"></script>
+</body>
+</html>
